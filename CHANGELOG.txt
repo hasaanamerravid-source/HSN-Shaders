@@ -1,5 +1,9 @@
 HSN-Shaders Changelog
-Version 26.3.8 (Current Release)
+Version 26.3.9 (Current Release)
+
+Maintenance release. Version strings updated to 26.3.9; no shader behavior changes.
+
+Version 26.3.8 (Previous Release)
 
 Bug-fix and polish release. The overall 26.3.7 style is preserved; the fixes below restore behavior that was missing, inert, or undefined in 26.3.7. Water tint and waves remain off by default.
 

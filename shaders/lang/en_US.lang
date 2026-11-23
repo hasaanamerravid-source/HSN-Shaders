@@ -53,4 +53,4 @@ option.GODRAYS_ENABLED=God rays (experimental)
 option.GODRAYS_ENABLED.comment=Light shafts from the sun. Experimental, off by default.
 option.GODRAYS_STRENGTH=God rays strength
 
-shaderDescription=HSN-Shaders Lite 26.3.8 — a lightweight performance-focused shader pack for Minecraft 26.3. Soft shadows, bloom, fog, and optional experimental effects.
+shaderDescription=HSN-Shaders Lite 26.3.9 — a lightweight performance-focused shader pack for Minecraft 26.3. Soft shadows, bloom, fog, and optional experimental effects.
