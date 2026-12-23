@@ -50,4 +50,4 @@ option.GODRAYS_ENABLED=Rayos de dios (experimental)
 option.GODRAYS_ENABLED.comment=Ejes de luz del sol. Experimental, desactivado por defecto.
 option.GODRAYS_STRENGTH=Fuerza de rayos
 
-shaderDescription=HSN-Shaders Lite 26.3.9 — paquete de shaders ligero y optimizado para Minecraft 26.3. Sombras suaves, bloom, niebla y efectos experimentales opcionales.
+shaderDescription=HSN-Shaders Lite 26.3.10 — paquete de shaders ligero y optimizado para Minecraft 26.3. Sombras suaves, bloom, niebla y efectos experimentales opcionales.

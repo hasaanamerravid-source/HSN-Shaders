@@ -31,14 +31,14 @@ void main() {
 #endif
 
 	if (isSun) {
-		// Stronger warm glow so the disc reads clearly and feeds bloom
-		color.rgb *= 1.28 + lum * 0.32;
-		color.rgb += vec3(1.00, 0.88, 0.55) * lum * 0.14;
+		// Warm glow so the disc reads clearly and feeds bloom (soft, not burning)
+		color.rgb *= 1.12 + lum * 0.20;
+		color.rgb += vec3(1.00, 0.88, 0.55) * lum * 0.10;
 		color.rgb = max(color.rgb, vec3(0.0));
 	} else if (isMoon) {
 		// Cool blue-white glow so the moon is not dim / flat
-		color.rgb *= 1.22 + lum * 0.28;
-		color.rgb += vec3(0.55, 0.68, 1.00) * lum * 0.18;
+		color.rgb *= 1.10 + lum * 0.18;
+		color.rgb += vec3(0.55, 0.68, 1.00) * lum * 0.12;
 		color.rgb = max(color.rgb, vec3(0.0));
 	}
 }

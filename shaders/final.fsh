@@ -24,20 +24,30 @@ void main() {
 		col.b = texture(colortex0, uv - vec2(amt, 0.0)).b;
 	}
 
-	col = hsnSaturation(col, SATURATION);
-	col = hsnGrade(col);
-	col = mix(col, hsnAces(col), 0.28);
-
 	if (SHARPEN > 0.001) {
 		vec2 texel = 1.0 / vec2(viewWidth, viewHeight);
+		// Unsharp mask on the RAW scene. Never adds overall brightness
+		// (no extra gain factor) and runs before tonemapping.
 		vec3 blur = texture(colortex0, uv + vec2(texel.x, 0.0)).rgb
 		          + texture(colortex0, uv - vec2(texel.x, 0.0)).rgb
 		          + texture(colortex0, uv + vec2(0.0, texel.y)).rgb
 		          + texture(colortex0, uv - vec2(0.0, texel.y)).rgb;
 		blur *= 0.25;
-		col = mix(col, col * 1.35 - hsnAces(blur) * 0.35, SHARPEN * 0.65);
+		col += (col - blur) * (SHARPEN * 0.65);
+		col = max(col, vec3(0.0));
 	}
 
+	// Color grade once on linear HDR.
+	col = hsnSaturation(col, SATURATION);
+	col = hsnGrade(col);
+#endif
+
+	// A SINGLE full tonemap ALWAYS runs. No raw HDR is allowed to bleed
+	// through and hard-clip (the old `mix(col, hsnAces(col), 0.28)` burned
+	// the image and was itself a source of eye-burning overexposure).
+	col = hsnAces(col);
+
+#ifdef POST_PROCESSING
 	float dist = distance(uv, vec2(0.5));
 	col *= 1.0 - smoothstep(0.48, 1.15, dist) * VIGNETTE;
 #endif

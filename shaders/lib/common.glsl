@@ -18,7 +18,9 @@ vec3 hsnSaturation(vec3 color, float sat) {
 }
 
 vec3 hsnContrast(vec3 color, float contrast) {
-	return clamp((color - 0.5) * contrast + 0.5, 0.0, 1.5);
+	// Only clamp negatives; keep HDR for the tonemap + bloom. Never hard-clip
+	// the top (that caused eye-burning) -- ACES rolls highlights off softly.
+	return max((color - 0.5) * contrast + 0.5, 0.0);
 }
 
 #endif

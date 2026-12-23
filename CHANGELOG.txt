@@ -1,5 +1,18 @@
 HSN-Shaders Changelog
-Version 26.3.9 (Current Release)
+Version 26.3.10 (Current Release)
+
+Bug-fix release. Fixes extremely high / eye-burning brightness, restores bloom, and stops waving plants speeding up when the player moves.
+
+Fixes
+- Removed the partial tonemap (mix(col, hsnAces(col), 0.28)) in final. Raw HDR no longer bleeds through and hard-clips; a single full ACES tonemap now runs on every pixel, so colors are soft and not overexposed / eye-burning. Tonemapping also applies when Post processing is off.
+- Reworked sharpening into a proper unsharp mask on the raw scene (no col * 1.35 brightness gain) applied before tonemapping; sharpen no longer raises overall brightness.
+- Bloom is no longer silently disabled. program.composite1 / program.composite2 are always enabled and no-op inside the shader when Post processing / Bloom are off (the previous "!defined POST_PROCESSING || !defined BLOOM_ENABLED" check in shaders.properties could not see macros from lib/settings.glsl and turned bloom off).
+- Lighting no longer exceeds ~1x albedo before tonemapping: cap ambient, reduce fill, reduce double torch lighting; emissive glow reduced. Sun, moon and star brightening reduced to avoid eye-burning glare; bloom default slightly lowered.
+- Waving plants now use stable world coordinates for the wave phase instead of camera-relative position. Previously moving the player changed the phase so plants waved faster / shifted. Added cameraPosition.
+- Exposure default 1.05 -> 1.00; profile exposures normalized.
+- Version strings updated to 26.3.10.
+
+Version 26.3.9 (Previous Release)
 
 Maintenance release. Version strings updated to 26.3.9; no shader behavior changes.
 

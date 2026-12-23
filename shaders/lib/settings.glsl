@@ -29,13 +29,13 @@ const float sunPathRotation = -30.0;
 #define WARMTH 0.35 // [0.00 0.15 0.35 0.38 0.45 0.55 0.80 1.00]
 #endif
 #ifndef SATURATION
-#define SATURATION 1.08 // [0.80 0.90 1.00 1.08 1.10 1.12 1.20 1.32]
+#define SATURATION 1.08 // [0.80 0.90 1.00 1.05 1.08 1.10 1.12 1.20 1.32]
 #endif
 #ifndef CONTRAST
 #define CONTRAST 1.00 // [0.90 1.00 1.02 1.04 1.08 1.16]
 #endif
 #ifndef EXPOSURE
-#define EXPOSURE 1.05 // [0.80 0.90 1.00 1.05 1.12 1.20 1.35]
+#define EXPOSURE 1.00 // [0.80 0.90 1.00 1.05 1.12 1.20 1.35]
 #endif
 #ifndef GLOW_STRENGTH
 #define GLOW_STRENGTH 0.06 // [0.00 0.06 0.12 0.18 0.28]
@@ -43,7 +43,7 @@ const float sunPathRotation = -30.0;
 #define POST_PROCESSING
 #define BLOOM_ENABLED
 #ifndef BLOOM_STRENGTH
-#define BLOOM_STRENGTH 0.18 // [0.00 0.10 0.16 0.22 0.30 0.40]
+#define BLOOM_STRENGTH 0.12 // [0.00 0.06 0.10 0.12 0.16 0.20 0.24 0.30 0.40]
 #endif
 #ifndef VIGNETTE
 #define VIGNETTE 0.16 // [0.00 0.14 0.15 0.18 0.22 0.24 0.32 0.38 0.50]

@@ -33,7 +33,8 @@ vec3 hsnEmission(vec3 albedo, float mat) {
 	         + vec3(1.00, 0.38, 0.06) * lava
 	         + vec3(0.62, 0.16, 0.95) * portal
 	         + vec3(0.28, 0.70, 1.00) * soul;
-	return col * hot * 1.45;
+	// Emissive sources glow but do not blow out to eye-burning white.
+	return col * hot * 0.85;
 }
 
 vec3 hsnLight(vec3 albedo, vec2 lmcoord, vec3 normal, vec4 shadowPos, vec3 lightDir, vec3 sunPos, vec3 up, float mat) {
@@ -85,20 +86,25 @@ vec3 hsnLight(vec3 albedo, vec2 lmcoord, vec3 normal, vec4 shadowPos, vec3 light
 	lightColor = mix(vec3(hsnLuma(lightColor)), lightColor, lm.y);
 
 	// Fill light so shadowed faces and player skin stay readable.
-	float fill = mix(0.38, 0.12, vis) * (0.35 + lm.y * 0.65);
+	float fill = mix(0.22, 0.10, vis) * (0.35 + lm.y * 0.65);
 	ambient *= 0.80 + lightBrightness * (vis * lightColor + fill);
+	// Never push albedo past ~1x before tonemapping (soft, not eye-burning).
+	ambient = min(ambient, vec3(1.0));
 
 	float plant = hsnFoliageKeep(albedo);
 	ambient = mix(ambient, ambient * vec3(1.03, 1.06, 0.92), plant * night * 0.75);
 
 	float torchStr = lm.x * lm.x;
 	vec3 torchCol = mix(vec3(1.00, 0.38, 0.10), vec3(1.00, 0.68, 0.32), torchStr);
-	vec3 torch = torchStr * torchCol * (0.60 + max(0.0, 1.15 - hsnLuma(ambient)));
+	vec3 torch = torchStr * torchCol * (0.45 + max(0.0, 1.00 - hsnLuma(ambient)));
 	ambient += torch;
 	ambient = mix(ambient, ambient * vec3(1.08, 0.78, 0.42), torchStr * 0.35);
 
 	// Night / dusk floor so the world and skins do not fade to black.
 	ambient = max(ambient, vec3(0.045 + 0.06 * lm.y) * mix(1.0, 1.8, night + dusk * 0.4));
+
+	// Overall ceiling so combined ambient + sun + torch + fill stays soft.
+	ambient = min(ambient, vec3(1.15));
 
 	return albedo * ambient + hsnEmission(albedo, mat);
 }
