@@ -1,6 +1,10 @@
 #ifndef HSN_SETTINGS_GLSL
 #define HSN_SETTINGS_GLSL
 
+// HSN-Shaders Lite 26.4.1 settings.
+// Float options listed in realtime.properties update live on Iris 1.12.3+.
+// Options checked with #if / #ifdef still require a shader reload.
+
 #ifndef SHADOW_QUALITY
 #define SHADOW_QUALITY 1 // [-1 0 1]
 #endif
@@ -13,11 +17,10 @@
 #ifndef SHADOW_BIAS
 #define SHADOW_BIAS 1.00 // [0.50 1.00 1.50 2.00 2.50 3.50 5.00]
 #endif
-#define SHADOW_DISTORT_ENABLED
-#define EXCLUDE_FOLIAGE
-#ifndef ENTITY_SHADOW
-#define ENTITY_SHADOW 1 // [-1 1]
+#ifndef SHADOW_SOFTNESS
+#define SHADOW_SOFTNESS 2.80 // [1.50 2.00 2.80 3.60 4.50]
 #endif
+#define EXCLUDE_FOLIAGE
 
 const int shadowMapResolution = 1024; // [512 1024 2048]
 const float shadowDistance = 160.0; // [64.0 80.0 96.0 128.0 160.0 192.0 256.0]
@@ -57,8 +60,14 @@ const float sunPathRotation = -30.0;
 #ifndef WATER_TINT
 #define WATER_TINT 0.00 // [0.00 0.20 0.35 0.55 0.70 0.90]
 #endif
-// Off by default so the water keeps the vanilla look. Enable in Water settings.
-// #define WATER_WAVES
+// Off by default so water keeps the vanilla look. Enable in Water settings.
+//#define WATER_WAVES
+#ifndef WATER_WAVE_STRENGTH
+#define WATER_WAVE_STRENGTH 0.35 // [0.00 0.15 0.25 0.35 0.50 0.70 1.00]
+#endif
+#ifndef WATER_FOG_DENSITY
+#define WATER_FOG_DENSITY 0.045 // [0.020 0.030 0.045 0.060 0.080 0.120]
+#endif
 #ifndef FOG_STRENGTH
 #define FOG_STRENGTH 1.15 // [0.00 0.50 0.75 1.00 1.15 1.20 1.35 1.60]
 #endif
@@ -76,9 +85,9 @@ const float sunPathRotation = -30.0;
 #define WAVING_STRENGTH 0.08 // [0.00 0.04 0.08 0.12 0.18]
 #endif
 
-// Experimental — off by default (not defined). Toggle in shader menu.
-// #define SSAO_ENABLED
-// #define GODRAYS_ENABLED
+// Experimental, off by default. Toggle them in the Experimental screen.
+//#define SSAO_ENABLED
+//#define GODRAYS_ENABLED
 #ifndef SSAO_STRENGTH
 #define SSAO_STRENGTH 0.55 // [0.25 0.40 0.55 0.70 0.90]
 #endif

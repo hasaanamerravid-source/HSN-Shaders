@@ -48,6 +48,7 @@ vec3 hsnLight(vec3 albedo, vec2 lmcoord, vec3 normal, vec4 shadowPos, vec3 light
 
 	// Original skylight lift. Mid sky-light rises a little; caves and full noon stay put.
 	float skyLit = clamp(ambient.g, 0.0, 1.0);
+	float skyLightRaw = clamp(lm.y, 0.0, 1.0);
 	float boost = smoothstep(0.20, 0.70, skyLit) * (1.0 - smoothstep(0.84, 1.0, skyLit)) * 0.20;
 
 	float slen = max(length(sunPos), 0.001);
@@ -58,9 +59,9 @@ vec3 hsnLight(vec3 albedo, vec2 lmcoord, vec3 normal, vec4 shadowPos, vec3 light
 
 	float ndotl = clamp(dot(normalize(normal), normalize(lightDir)), 0.0, 1.0);
 	float vis;
-	if (night >= 0.999) {
-		// True night: moon shadows are weak and a 512 map stripes them, so skip the
-		// whole shadow lookup. This is the cheapest part of the night.
+	if (night >= 0.999 || skyLightRaw <= 0.001) {
+		// Night or a fully enclosed space: no useful sun shadow to read. Skipping
+		// the taps here saves work for caves and at night.
 		vis = 0.86;
 	} else {
 		vec2 sh = sampleShadow2(shadowPos);

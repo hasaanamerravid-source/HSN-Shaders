@@ -38,14 +38,14 @@ vec2 sampleShadow2(vec4 shadowPos) {
 	if (hit < 0.0) return vec2(1.0, 0.0);
 	return vec2(hit, inMap);
 #else
-	// Soft disk, same filter as the first build. Low stays a single tap (blocky).
+	// Soft disk. Low stays a single tap (hard, blocky).
 	float rot = hsnHash(pos.xy * float(shadowMapResolution)) * 6.2831853;
 	s *= 1.35;
 	float v = 0.0;
 	float used = 0.0;
 	const int TAPS = 8;
 	for (int i = 0; i < TAPS; i++) {
-		vec2 off = hsnVogel(i, TAPS, rot) * s * 2.8;
+		vec2 off = hsnVogel(i, TAPS, rot) * s * SHADOW_SOFTNESS;
 		float h = shadowHit(pos + vec3(off, 0.0));
 		if (h >= 0.0) {
 			v += h;
@@ -56,19 +56,6 @@ vec2 sampleShadow2(vec4 shadowPos) {
 	return vec2(v / used, inMap * (used / float(TAPS)));
 #endif
 #endif
-}
-
-float sampleShadow(vec4 shadowPos) {
-	vec2 sh = sampleShadow2(shadowPos);
-	return mix(1.0, sh.x, sh.y);
-}
-
-vec3 applyShadowLighting(vec3 color, sampler2D lightmap, vec2 lmcoord, vec4 shadowPos) {
-	float vis = sampleShadow(shadowPos);
-	vec2 lm = lmcoord;
-	lm.y *= mix(0.55, 1.0, vis);
-	color *= texture2D(lightmap, lm).rgb;
-	return color;
 }
 
 #endif

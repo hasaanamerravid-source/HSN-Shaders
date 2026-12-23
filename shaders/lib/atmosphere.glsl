@@ -3,6 +3,11 @@
 
 #include "/lib/settings.glsl"
 
+vec3 hsnSafeNormalize(vec3 v, vec3 fallback) {
+	float len = length(v);
+	return len > 0.0001 ? v / len : fallback;
+}
+
 float hsnSunHeight(vec3 sunPosition, vec3 up) {
 	float len = length(sunPosition);
 	if (len < 0.001 || length(up) < 0.001) return 0.0;
@@ -43,14 +48,14 @@ vec3 hsnSky(vec3 viewDir, vec3 up, vec3 sunP, vec3 moonP, vec3 vanillaSky, vec3 
 	vec3 dayCol = mix(dayZenith, dayHor, horizon);
 	vec3 sky = mix(night, dayCol, day);
 
-	vec3 sunDir = normalize(sunP);
+	vec3 sunDir = hsnSafeNormalize(sunP, up);
 	float sunDot = max(dot(viewDir, sunDir), 0.0);
 	float sunGlow = pow(sunDot, 28.0) * 0.72 * day * (1.0 - rain * 0.85);
 	float sunWash = pow(sunDot, 8.0) * 0.16 * day * (1.0 - rain * 0.85);
 	sky += vec3(1.00, 0.86, 0.55) * sunGlow;
 	sky += vec3(1.00, 0.74, 0.42) * sunWash * duskAmt;
 
-	vec3 moonDir = normalize(moonP);
+	vec3 moonDir = hsnSafeNormalize(moonP, -up);
 	float moonDot = max(dot(viewDir, moonDir), 0.0);
 	float nightAmt = 1.0 - day;
 	// Tighter than before. The old wide wash covered half the sky and blacked out the clouds.

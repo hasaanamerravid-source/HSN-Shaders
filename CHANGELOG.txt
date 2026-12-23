@@ -1,5 +1,37 @@
 HSN-Shaders Changelog
-Version 26.3.10 (Current Release)
+Version 26.4.1 (Current Release)
+
+Minecraft 26.4.1 update with live-tunable settings on Iris 1.12.3+, further shadow and SSAO optimisation, a refactored shader codebase, and new water and foliage controls. Water tint and waves remain off by default.
+
+New
+- Realtime options (Iris 1.12.3+): exposure, warmth, saturation, contrast, bloom, glow, vignette, sharpen, chromatic aberration, shadow brightness/bias/softness/warp, water tint, wave strength, underwater fog, fog strength/density, night fog, waving speed/strength, SSAO and god ray strengths update without reloading the pack
+- Shadow softness slider (1.50 to 4.50; default 2.80 matches the previous spread)
+- Water wave strength slider and underwater fog density slider; defaults keep the previous look
+- Gbuffer terrain, translucent, lit, textured and unlit programs now share one implementation each, so fixes apply everywhere at once
+- Static validation tooling for all 27 programs (54 stages compile and link with glslang)
+
+Improvements
+- Waving foliage is anchored to its block with at_midBlock: bases stay planted and tips bend, using stable world-space phase from the block centre
+- at_midBlock is now declared as vec4, matching Iris's block-centre plus light-emission attribute (the old vec3 declaration could drop the emission lane)
+- Shadow lookups are skipped at night and in caves or other places with no skylight, saving the 8-tap filter where it cannot contribute
+- Vertex normals are normalised in the vertex stage for cleaner interpolation
+- SSAO kernel now scales on both screen axes, so it stays round on ultrawide displays
+- Bloom uses one shared 5-tap blur helper with unchanged weights
+- Expanded block coverage for newer foliage, crops, flowers, and copper torches
+- Menu cleanup: removed duplicate screen entries, documented the new sliders, and removed unused macros and the disabled deferred program
+
+Fixes
+- Night grading no longer stops when fog strength is set to zero or Fog is disabled; it stays active across the overworld
+- Sun and moon colour helpers safely handle a zero-length light vector instead of producing undefined values
+- Removed unused translucent vertex outputs and stale shadow helper functions
+- Updated version strings to 26.4.1 across shaders.properties, language files, README, and the changelog
+
+Minecraft 26.4.1 notes
+- Requires Iris 1.12.5+ with Sodium 0.9.4+ (Fabric or NeoForge); works on Vulkan and OpenGL
+- OptiFine has no Minecraft 26.4 release as of December 2026, so OptiFine is no longer listed as a 26.4 target
+- If Vulkan shows visual problems or crashes, switch Graphics API to Prefer OpenGL and restart the game; this is Iris's current advice for Windows AMD systems
+
+Version 26.3.10 (Previous Release)
 
 Bug-fix release. Fixes extremely high / eye-burning brightness, restores bloom, and stops waving plants speeding up when the player moves.
 

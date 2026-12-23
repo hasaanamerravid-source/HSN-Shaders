@@ -50,7 +50,8 @@ float hsnSSAO(vec2 uv, float depth) {
 		vec2( 0.7,  0.7), vec2(-0.7,  0.7),
 		vec2( 0.7, -0.7), vec2(-0.7, -0.7)
 	);
-	float radius = 2.8 * texel.x;
+	// Use both texel axes so the kernel stays round on ultrawide screens.
+	vec2 radius = 2.8 * texel;
 	float bias = 0.0008 + depth * 0.0012;
 	for (int i = 0; i < N; i++) {
 		vec2 s = uv + offs[i] * radius * (1.0 + float(i) * 0.12);
@@ -116,9 +117,13 @@ void main() {
 			float nf = 1.0 - exp(-max(length(viewPos) - 6.0, 0.0) * 0.016);
 			color.rgb = mix(color.rgb, fogColor, clamp(nf, 0.0, 0.85));
 		}
-	} else if (FOG_STRENGTH > 0.001) {
-		vec3 worldPos = cameraPosition + (gbufferModelViewInverse * vec4(viewPos, 1.0)).xyz;
-		color.rgb = hsnApplyFog(color.rgb, viewPos, depth, sunPosition, moonPosition, up, skyColor, fogColor, rainStrength, far, worldPos);
+	} else {
+		if (FOG_STRENGTH > 0.001) {
+			vec3 worldPos = cameraPosition + (gbufferModelViewInverse * vec4(viewPos, 1.0)).xyz;
+			color.rgb = hsnApplyFog(color.rgb, viewPos, depth, sunPosition, moonPosition, up, skyColor, fogColor, rainStrength, far, worldPos);
+		}
+		// Night grading is part of the overworld look, not fog. Keep it active
+		// when fog is turned off so the world does not change colour abruptly.
 		color.rgb = hsnNightGrade(color.rgb, sunPosition, up);
 	}
 	color.rgb = mix(color.rgb, color.rgb * vec3(0.90, 0.94, 1.02), rainStrength * 0.25);
@@ -126,7 +131,7 @@ void main() {
 	if (isEyeInWater == 1) {
 		// Underwater fog: distance-based density so water is not crystal clear
 		float waterDist = min(length(viewPos), far);
-		float waterFog = 1.0 - exp(-waterDist * 0.045);
+		float waterFog = 1.0 - exp(-waterDist * WATER_FOG_DENSITY);
 		waterFog = clamp(waterFog, 0.0, 0.92);
 		vec3 waterFogColor = vec3(0.05, 0.22, 0.38);
 		color.rgb = mix(color.rgb * vec3(0.72, 0.88, 1.04), waterFogColor, waterFog);

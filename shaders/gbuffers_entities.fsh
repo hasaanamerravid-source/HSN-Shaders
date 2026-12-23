@@ -15,7 +15,6 @@ in vec3 normal;
 in vec4 shadowPos;
 in float hsnMat;
 
-#include "/lib/common.glsl"
 #include "/lib/lighting.glsl"
 
 /* RENDERTARGETS: 0 */

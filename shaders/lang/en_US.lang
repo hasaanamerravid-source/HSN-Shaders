@@ -12,7 +12,7 @@ profile.MEDIUM=Medium
 profile.HIGH=High
 
 option.POST_PROCESSING=Post processing
-option.POST_PROCESSING.comment=Bloom, vignette, sharpen, color grade, and chromatic aberration. Off skips all of that.
+option.POST_PROCESSING.comment=Bloom, vignette, sharpen, color grade, and chromatic aberration. Off skips those effects; tonemapping still runs.
 
 option.SHADOW_QUALITY=Shadow quality
 value.SHADOW_QUALITY.-1=Off
@@ -21,6 +21,8 @@ value.SHADOW_QUALITY.1=Soft
 option.shadowDistance=Shadow distance
 option.SHADOW_BIAS=Shadow bias
 option.SHADOW_BRIGHTNESS=Shadow brightness
+option.SHADOW_SOFTNESS=Shadow softness
+option.SHADOW_SOFTNESS.comment=Higher values spread the soft shadow filter more. Hard shadows ignore this.
 option.SHADOW_DISTORT_FACTOR=Shadow warp
 option.SHADOW_DISTORT_FACTOR.comment=Lower pinches the map toward you. Raise it if the player shadow is cut off.
 
@@ -37,7 +39,11 @@ option.CHROMA_ABERRATION=Chromatic aberration
 option.SHARPEN=Sharpen
 option.WATER_TINT=Water tint
 option.WATER_WAVES=Water waves
-option.WATER_WAVES.comment=Ripple on the water surface. Tint still works when this is off.
+option.WATER_WAVES.comment=Ripples on the water surface. Water tint works independently.
+option.WATER_WAVE_STRENGTH=Water wave strength
+option.WATER_WAVE_STRENGTH.comment=How strong the water ripples are. Needs Water waves on.
+option.WATER_FOG_DENSITY=Underwater fog density
+option.WATER_FOG_DENSITY.comment=How quickly underwater fog hides distant terrain.
 option.FOG_STRENGTH=Fog strength
 option.NIGHT_FOG=Night fog
 option.FOG_DENSITY=Fog density
@@ -53,4 +59,4 @@ option.GODRAYS_ENABLED=God rays (experimental)
 option.GODRAYS_ENABLED.comment=Light shafts from the sun. Experimental, off by default.
 option.GODRAYS_STRENGTH=God rays strength
 
-shaderDescription=HSN-Shaders Lite 26.3.10 — a lightweight performance-focused shader pack for Minecraft 26.3. Soft shadows, bloom, fog, and optional experimental effects.
+shaderDescription=HSN-Shaders Lite 26.4.1 — a lightweight performance-focused shader pack for Minecraft 26.4.1. Soft shadows, bloom, fog, and optional experimental effects.
